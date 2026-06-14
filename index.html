@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeFlow | Premium Dashboard Stopwatch</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Favicon (Inline SVG for clean load) -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22 width=%22100%22 height=%22100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%228%22/><path d=%22M50 25v25h20%22 stroke=%22url(%23g)%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 fill=%22none%22/><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%2300f2fe%22/><stop offset=%22100%25%22 stop-color=%22%234facfe%22/></linearGradient></defs></svg>">
+</head>
+
+<body class="theme-indigo-violet">
+    <!-- Animated Ambient Background Blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Main Container -->
+    <main class="app-container">
+        <!-- Top Navigation Bar -->
+        <header class="app-header">
+            <div class="brand-group">
+                <div class="brand">
+                    <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <h1>Time<span>Flow</span></h1>
+                </div>
+                <p class="tagline">Every Second Counts.</p>
+            </div>
+
+            <div class="controls-header">
+                <!-- Audio Sound Switcher -->
+                <button id="soundToggle" class="sound-toggle-btn" title="Toggle Click Sound">
+                    <svg id="soundIcon" class="sound-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <!-- Sound ON representation -->
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path class="sound-waves" d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Grid Layout -->
+        <div class="dashboard-grid">
+
+            <!-- Left Column: Stopwatch & Primary Controls -->
+            <div class="col-left">
+                <section class="glass-card stopwatch-card">
+                    <!-- Circular Display Wrapper -->
+                    <div class="timer-circle-wrapper">
+                        <svg class="progress-ring" viewBox="0 0 300 300">
+                            <defs>
+                                <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="var(--color-accent-1)" />
+                                    <stop offset="100%" stop-color="var(--color-accent-2)" />
+                                </linearGradient>
+                                <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feGaussianBlur stdDeviation="6" result="blur" />
+                                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                                </filter>
+                            </defs>
+                            <!-- Background Track -->
+                            <circle class="progress-ring-track" cx="150" cy="150" r="135" stroke-width="6"
+                                fill="transparent" />
+                            <!-- Active Progress Ring -->
+                            <circle id="activeRing" class="progress-ring-circle" cx="150" cy="150" r="135"
+                                stroke-width="8" fill="transparent" stroke-dasharray="848.2" stroke-dashoffset="848.2"
+                                filter="url(#glow)" />
+                            <!-- Glowing Tip Dot -->
+                            <circle id="progressDot" class="progress-dot" cx="150" cy="15" r="7"
+                                fill="var(--color-accent-1)" />
+                        </svg>
+
+                        <!-- Internal Timer Content -->
+                        <div class="timer-content">
+                            <span class="timer-status" id="timerStatus">IDLE</span>
+                            <div class="timer-display" id="display">
+                                <span class="time-part" id="hours">00</span>
+                                <span class="colon">:</span>
+                                <span class="time-part" id="minutes">00</span>
+                                <span class="colon">:</span>
+                                <span class="time-part" id="seconds">00</span>
+                                <span class="dot">.</span>
+                                <span class="time-part millisecond" id="centiseconds">00</span>
+                            </div>
+                            <span class="timer-label">ELAPSED TIME</span>
+                        </div>
+                    </div>
+
+                    <!-- Best Record Display -->
+                    <div class="best-record-container">
+                        <div class="best-record-label">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                class="record-icon">
+                                <circle cx="12" cy="8" r="7"></circle>
+                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                            </svg>
+                            <span>Best Lap Record</span>
+                        </div>
+                        <span id="statRecord" class="best-record-value">--:--.--</span>
+                    </div>
+
+                    <!-- Controls Panel -->
+                    <div class="controls-panel">
+                        <!-- Lap Button -->
+                        <button id="lapBtn" class="control-btn btn-secondary" disabled title="Record Lap">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                class="btn-icon">
+                                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                                <line x1="4" y1="22" x2="4" y2="15"></line>
+                            </svg>
+                            <span>Lap</span>
+                        </button>
+
+                        <!-- Start / Pause Button Wrapper -->
+                        <div class="primary-btn-wrapper">
+                            <button id="startBtn" class="control-btn btn-primary btn-start" title="Start Timer">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round" class="btn-icon">
+                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                </svg>
+                                <span>Start</span>
+                            </button>
+                            <button id="pauseBtn" class="control-btn btn-primary btn-pause hidden" title="Pause Timer">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round" class="btn-icon">
+                                    <rect x="6" y="4" width="4" height="16"></rect>
+                                    <rect x="14" y="4" width="4" height="16"></rect>
+                                </svg>
+                                <span>Pause</span>
+                            </button>
+                        </div>
+
+                        <!-- Reset Button -->
+                        <button id="resetBtn" class="control-btn btn-danger" disabled title="Reset Timer">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                class="btn-icon">
+                                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                            </svg>
+                            <span>Reset</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Motivational Quotes & Lap List -->
+            <div class="col-right">
+                <!-- Motivational Quotes Card -->
+                <section class="glass-card quotes-card">
+                    <div class="quotes-header">
+                        <h2 class="section-title">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                class="title-icon">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                            Daily Drive
+                        </h2>
+                        <button id="shuffleQuoteBtn" class="action-circle-btn" title="Next Quote">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="23 4 23 10 17 10"></polyline>
+                                <polyline points="1 20 1 14 7 14"></polyline>
+                                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="quote-body">
+                        <p id="quoteText" class="quote-text">"Loading inspiration..."</p>
+                        <span id="quoteAuthor" class="quote-author">— Loading</span>
+                    </div>
+                </section>
+
+                <!-- Lap Records Container -->
+                <section class="glass-card lap-card">
+                    <div class="lap-header">
+                        <h2 class="section-title">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                class="title-icon">
+                                <path
+                                    d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83">
+                                </path>
+                            </svg>
+                            Lap Log
+                        </h2>
+                        <span id="lapCountBadge" class="lap-count-badge hidden">0 Laps</span>
+                    </div>
+
+                    <!-- Placeholder when empty -->
+                    <div id="lapPlaceholder" class="lap-placeholder">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="placeholder-icon">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <p>No laps recorded. Start the stopwatch and tap Lap to save records.</p>
+                    </div>
+
+                    <!-- Scrollable Lap List -->
+                    <ul id="lapList" class="lap-list"></ul>
+                </section>
+
+                <!-- Achievements & Badges Container -->
+                <section class="glass-card badges-card">
+                    <div class="badges-header">
+                        <h2 class="section-title">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                class="title-icon">
+                                <path
+                                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z">
+                                </path>
+                            </svg>
+                            Milestones & Badges
+                        </h2>
+                    </div>
+                    <div class="badges-grid">
+                        <div class="badge-item locked" id="badge-first-lap"
+                            title="Complete your first lap in the current session.">
+                            <div class="badge-icon-wrapper">
+                                <span class="badge-emoji">⏱️</span>
+                            </div>
+                            <div class="badge-info">
+                                <div class="badge-name">First Step</div>
+                                <div class="badge-desc">First lap logged</div>
+                            </div>
+                        </div>
+                        <div class="badge-item locked" id="badge-record-breaker"
+                            title="Set a new Personal Best lap time.">
+                            <div class="badge-icon-wrapper">
+                                <span class="badge-emoji">🏆</span>
+                            </div>
+                            <div class="badge-info">
+                                <div class="badge-name">Record Breaker</div>
+                                <div class="badge-desc">New Personal Best</div>
+                            </div>
+                        </div>
+                        <div class="badge-item locked" id="badge-speed-demon" title="Log a lap time under 10 seconds.">
+                            <div class="badge-icon-wrapper">
+                                <span class="badge-emoji">⚡</span>
+                            </div>
+                            <div class="badge-info">
+                                <div class="badge-name">Speed Demon</div>
+                                <div class="badge-desc">Lap under 10s</div>
+                            </div>
+                        </div>
+                        <div class="badge-item locked" id="badge-consistent" title="Log 5 laps in a single session.">
+                            <div class="badge-icon-wrapper">
+                                <span class="badge-emoji">🔄</span>
+                            </div>
+                            <div class="badge-info">
+                                <div class="badge-name">Pace Keeper</div>
+                                <div class="badge-desc">Log 5 Laps</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>&copy; 2026 TimeFlow. Precision Tracking Engine.</p>
+    </footer>
+
+    <!-- Core Script -->
+    <script src="app.js"></script>
+</body>
+
+</html>
